@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❄️ С новым годом ❄️ </title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="header_1">
+            <img src="img/logo.png" alt="no" width="100px" height="100px">
+            <img class="PATRIK" src="img/PATRIK.png" alt="no" width="50px" height="50px">
+        </nav>
+    </header>
+    <div class="all_elka">
+      
+        <img class="elka"  href="#" src="img/elkaa.png" alt="no elka" width="300px" height="500px">
+        <img class="shard" href="#" src="img/elka.png" alt="no shard" width="  50px" height="50px">
+        <img class="shard" href="#" src="img/elka_1.png" alt="no shard" width="50px" height="50px">
+        <img class="shard" href="#" src="img/zima.png" alt="no shard"   width="50px" height="50px">
+        <img class="shard" href="#" src="img/zima_2.png" alt="no shard" width="50px" height="50px">
+        <img class="shard" href="#" src="img/zima_3.png" alt="no shard" width="50px" height="50px">
+        <img class="shard" src="img/PATRIK.png" alt="star" width="50px" height="50px">
+    
+        <h1 class="s_novim_godom">
+        <span class="bigC">C</span>
+        <span class="words">
+          <span>новым</span>
+          <span>годом</span>
+        </span>
+        </h1>
+    </div>
+    <div class="igra">
+        <div class="game-wrap">
+            <canvas id="game" width="400" height="620"></canvas>
+          </div>
+          <script>
+            const canvas = document.getElementById('game');
+            const ctx = canvas.getContext('2d');
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+        
+            function playSound(type) {
+              try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                if (type === 'flap') {
+                  osc.type = 'sine'; osc.frequency.setValueAtTime(320, now);
+                  osc.frequency.exponentialRampToValueAtTime(560, now + 0.12);
+                  gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                  osc.start(now); osc.stop(now + 0.12);
+                } else if (type === 'score') {
+                  osc.type = 'triangle'; osc.frequency.setValueAtTime(784, now);
+                  osc.frequency.setValueAtTime(1046, now + 0.08);
+                  gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                  osc.start(now); osc.stop(now + 0.22);
+                } else if (type === 'hit') {
+                  osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now);
+                  osc.frequency.exponentialRampToValueAtTime(55, now + 0.28);
+                  gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                  osc.start(now); osc.stop(now + 0.28);
+                }
+              } catch (e) {}
+            }
+        
+            let state = 'START', frames = 0, score = 0;
+            let bestScore = Number(localStorage.getItem('flappy_santa_best') || 0);
+            const santa = { x: 95, y: 260, r: 18, vy: 0, gravity: 0.42, jump: -7.6, rotation: 0 };
+            const snowflakes = Array.from({ length: 50 }, () => ({
+              x: Math.random() * 400, y: Math.random() * 620,
+              r: Math.random() * 2.5 + 1, speedY: Math.random() * 1.4 + 0.6, drift: Math.random() * 0.8 - 0.4
+            }));
+            const trees = [{ x: 40, s: 0.9 }, { x: 150, s: 1.15 }, { x: 270, s: 0.85 }, { x: 370, s: 1.05 }];
+            const pipes = [], pipeWidth = 62, pipeGap = 148, pipeSpeed = 2.6, groundHeight = 70;
+        
+            function resetGame() {
+              santa.y = 260; santa.vy = 0; santa.rotation = 0;
+              pipes.length = 0; score = 0; frames = 0; state = 'PLAY'; flap();
+            }
+            function flap() {
+              if (state === 'START') return resetGame();
+              if (state === 'PLAY') { santa.vy = santa.jump; playSound('flap'); }
+            }
+            canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); state === 'OVER' ? resetGame() : flap(); });
+            window.addEventListener('keydown', (e) => {
+              if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); state === 'OVER' ? resetGame() : flap(); }
+            });
+            function roundRectPath(x, y, w, h, r) {
+              ctx.beginPath(); ctx.moveTo(x + r, y);
+              ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+              ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+            }
+        
+            function drawBackground() {
+              const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+              sky.addColorStop(0, '#081833'); sky.addColorStop(0.65, '#153866'); sky.addColorStop(1, '#26588c');
+              ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.save(); ctx.fillStyle = '#fff9d6'; ctx.shadowColor = '#fff9d6'; ctx.shadowBlur = 25;
+              ctx.beginPath(); ctx.arc(325, 85, 32, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+              trees.forEach(t => {
+                ctx.save(); ctx.translate(t.x, canvas.height - groundHeight); ctx.scale(t.s, t.s);
+                ctx.fillStyle = '#0d2b3e';
+                for (let i = 0; i < 3; i++) {
+                  ctx.beginPath(); ctx.moveTo(0, -110 + i * 26);
+                  ctx.lineTo(-34 - i * 6, -55 + i * 28); ctx.lineTo(34 + i * 6, -55 + i * 28);
+                  ctx.closePath(); ctx.fill();
+                }
+                ctx.restore();
+              });
+            }
+        
+            function drawPipe(x, y, h, isTop) {
+              if (h <= 0) return;
+              ctx.save(); ctx.beginPath(); ctx.rect(x, y, pipeWidth, h); ctx.clip();
+              ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, pipeWidth, h);
+              ctx.fillStyle = '#d62828';
+              for (let i = -h; i < h + pipeWidth; i += 28) {
+                ctx.beginPath(); ctx.moveTo(x, y + i); ctx.lineTo(x + pipeWidth, y + i - 25);
+                ctx.lineTo(x + pipeWidth, y + i - 11); ctx.lineTo(x, y + i + 14); ctx.closePath(); ctx.fill();
+              }
+              ctx.restore();
+              const capH = 22, capY = isTop ? y + h - capH : y;
+              ctx.fillStyle = '#1b5e20'; ctx.fillRect(x - 4, capY, pipeWidth + 8, capH);
+              ctx.strokeStyle = '#f1c40f'; ctx.lineWidth = 2.5; ctx.strokeRect(x - 4, capY, pipeWidth + 8, capH);
+              const colors = ['#ff3b30', '#ffcc00', '#34c759', '#00c7be'];
+              for (let i = 0; i < 4; i++) {
+                ctx.fillStyle = colors[(i + Math.floor(frames / 15)) % 4];
+                ctx.beginPath(); ctx.arc(x + 8 + i * 15, capY + capH / 2, 3.2, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+        
+            function drawSanta() {
+              ctx.save(); ctx.translate(santa.x, santa.y); ctx.rotate(santa.rotation);
+              ctx.fillStyle = '#8d5524'; ctx.beginPath(); ctx.arc(-14, 4, 11, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#d62828'; ctx.beginPath(); ctx.arc(0, 2, 17, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#222'; ctx.fillRect(-15, 4, 30, 5);
+              ctx.fillStyle = '#f1c40f'; ctx.fillRect(-2, 3, 7, 7);
+              ctx.fillStyle = '#ffcdb2'; ctx.beginPath(); ctx.arc(6, -5, 10, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(8, 2, 10, 0, Math.PI); ctx.arc(13, -1, 5, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(10, -7, 1.8, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(15, -4, 2.5, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#d62828'; ctx.beginPath(); ctx.moveTo(-8, -11); ctx.lineTo(14, -11); ctx.lineTo(-10, -24); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.fillRect(-9, -13, 24, 5);
+              ctx.beginPath(); ctx.arc(-12, -24, 4.5, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+        
+            function drawGroundAndSnow() {
+              const y = canvas.height - groundHeight;
+              ctx.fillStyle = '#dceeff'; ctx.fillRect(0, y, canvas.width, groundHeight);
+              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(0, y + 14);
+              const offset = (frames * pipeSpeed) % 80;
+              for (let x = -80; x <= canvas.width + 80; x += 80) {
+                ctx.quadraticCurveTo(x + 20 - offset, y - 6, x + 40 - offset, y + 10);
+                ctx.quadraticCurveTo(x + 60 - offset, y + 22, x + 80 - offset, y + 10);
+              }
+              ctx.lineTo(canvas.width, y); ctx.lineTo(0, y); ctx.closePath(); ctx.fill();
+          
+              ctx.fillStyle = 'rgba(255,255,255,0.85)';
+              snowflakes.forEach(s => {
+                s.y += s.speedY; s.x += s.drift + Math.sin(frames * 0.02 + s.y * 0.05) * 0.3;
+                if (s.y > canvas.height) { s.y = -5; s.x = Math.random() * canvas.width; }
+                if (s.x > canvas.width) s.x = 0; if (s.x < 0) s.x = canvas.width;
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+              });
+            }
+        
+            function drawModal(title, subtitle, btnText) {
+              ctx.fillStyle = 'rgba(8,24,51,0.72)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              const boxW = 320, boxH = 210, boxX = 40, boxY = 195;
+              ctx.fillStyle = '#fff'; ctx.strokeStyle = '#d62828'; ctx.lineWidth = 4;
+              roundRectPath(boxX, boxY, boxW, boxH, 18); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#d62828'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center';
+              ctx.fillText(title, 200, boxY + 48);
+              ctx.fillStyle = '#1d3557'; ctx.font = '16px sans-serif';
+              subtitle.split('\n').forEach((line, idx) => ctx.fillText(line, 200, boxY + 86 + idx * 24));
+              ctx.fillStyle = '#1b5e20'; roundRectPath(115, boxY + 142, 170, 44, 12); ctx.fill();
+              ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(btnText, 200, boxY + 170);
+            }
+        
+            function gameOver() {
+              if (state === 'OVER') return;
+              state = 'OVER'; playSound('hit');
+              if (score > bestScore) { bestScore = score; localStorage.setItem('flappy_ded_moroz_best', bestScore); }
+            }
+        
+            function loop() {
+              frames++;
+              if (state === 'START') santa.y = 250 + Math.sin(frames * 0.08) * 10;
+              else if (state === 'PLAY') {
+                santa.vy += santa.gravity; santa.y += santa.vy;
+                santa.rotation = Math.min(Math.PI / 4, Math.max(-0.45, santa.vy * 0.065));
+                if (frames % 105 === 0) {
+                  const topHeight = Math.floor(Math.random() * (canvas.height - groundHeight - pipeGap - 130)) + 65;
+                  pipes.push({ x: canvas.width, top: topHeight, passed: false });
+                }
+                for (let i = pipes.length - 1; i >= 0; i--) {
+                  const p = pipes[i]; p.x -= pipeSpeed;
+                  if (!p.passed && p.x + pipeWidth < santa.x) { p.passed = true; score++; playSound('score'); }
+                  const hitR = santa.r - 3;
+                  if (santa.x + hitR > p.x && santa.x - hitR < p.x + pipeWidth && (santa.y - hitR < p.top || santa.y + hitR > p.top + pipeGap)) gameOver();
+                  if (p.x + pipeWidth < -20) pipes.splice(i, 1);
+                }
+                if (santa.y - santa.r < 0) { santa.y = santa.r; santa.vy = 0; }
+                if (santa.y + santa.r >= canvas.height - groundHeight) { santa.y = canvas.height - groundHeight - santa.r; gameOver(); }
+              }
+          
+              drawBackground();
+              pipes.forEach(p => {
+                drawPipe(p.x, 0, p.top, true);
+                drawPipe(p.x, p.top + pipeGap, canvas.height - groundHeight - (p.top + pipeGap), false);
+              });
+              drawGroundAndSnow();
+              drawSanta();
+          
+              if (state === 'PLAY') {
+                ctx.fillStyle = '#fff'; ctx.strokeStyle = '#081833'; ctx.lineWidth = 5;
+                ctx.font = 'bold 46px sans-serif'; ctx.textAlign = 'center';
+                ctx.strokeText(score, 200, 72); ctx.fillText(score, 200, 72);
+              } else if (state === 'START') {
+                drawModal('FLAPPY Ded Moroz', 'Кликни или нажми ПРОБЕЛ,\nчтобы помочь Деду Морозу!', 'ИГРАТЬ');
+              } else if (state === 'OVER') {
+                drawModal('ОЙ! Дед Мороз УПАЛ', `Счёт: ${score}  |  Рекорд: ${bestScore}`, 'ЕЩЁ РАЗ');
+              }
+              requestAnimationFrame(loop);
+            }
+            loop();
+          </script>
+    </div>    
+    <footer>
+        <a>+7 933 342 33 11</a>
+        <a>NEWYEAR@mail.ru</a>
+        <a>&copy;2027 new year</a>
+    </footer>
+</body>
+</html>

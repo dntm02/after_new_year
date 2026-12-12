@@ -1,0 +1,139 @@
+@import url('https://googleapis.com');
+*{
+    text-decoration: none;
+    font-family:'Marck Script', cursive ;
+}
+
+body{
+    background: linear-gradient(to bottom, #f6d365 0%, #d9534f 30%, #4b3869 65%, #1a1a2e 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.shard{
+    border-radius: 100%;
+}
+
+
+
+header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 2rem;
+    gap: 3rem;
+    inset: 0;
+}
+
+
+h1{
+    padding-right: 30rem;
+}
+
+
+.all_elka{
+    border: solid;
+    margin: auto;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    padding-left: 20rem;
+}
+
+.igra {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-left: 45rem;
+  }
+  
+  .igra .game-wrap {
+    width: fit-content;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 4px #c0392b, 0 0 0 8px #f1c40f;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+.s_novim_godom{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.s_novim_godom .bigC{
+    font-size: 130px;
+    line-height: 0.7;
+}
+.s_novim_godom .words{
+    display: flex;
+    flex-direction: column;
+    font-size: 56px;
+    line-height: 0.85;
+}
+.words{
+    padding-right:30rem ;
+}
+
+.elka{
+    padding-top: 2rem;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+footer{
+    color: gray;
+    display: flex;
+    justify-content: center;
+    display: grid;
+    grid-template-columns: auto;
+    padding: 1rem 1rem 1rem 1rem;
+}
+
+.PATRIK{
+    margin-left: 7.3rem;
+    margin-top: 5rem;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) translateX(0);
+    }
+    100% {
+        transform: translateY(110vh) translateX(20px);
+    }
+}
+
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1.5em;
+    animation: fall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+ 
+
+a:hover{
+    transition: 0.3s ease;
+    color: aquamarine;
+    box-shadow: 0 0 10px rgb(25, 147, 218),  0 0 30px #00bfff;
+}
+
+
+img:nth-child(2) {translate: -200px -80px ;}
+img:nth-child(3) {translate: -200px  20px ;}
+img:nth-child(4) {translate: -280px -180px ;}
+img:nth-child(5) {translate: -360px  80px ;}
+img:nth-child(6) {translate: -320px 150px ;}
+img:nth-child(7) {translate: -430px -240px ;}
