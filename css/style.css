@@ -4,6 +4,24 @@
     font-family:'Marck Script', cursive ;
 }
 
+.main{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 92%;
+    max-width: 1150px;
+    padding: 30px 50px;
+    margin: auto;
+    border-radius: 32px;
+    background: rgba(52, 52, 53, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    margin-top: 5rem;
+}
+
+
 body{
     background: linear-gradient(to bottom, #f6d365 0%, #d9534f 30%, #4b3869 65%, #1a1a2e 100%);
     margin: 0;
@@ -19,34 +37,18 @@ body{
 }
 
 
-
-header{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    font-size: 2rem;
-    gap: 3rem;
-    inset: 0;
-}
-
-
 h1{
     padding-right: 30rem;
 }
 
 
 .all_elka{
-    border: solid;
-    margin: auto;
     position: fixed;
-    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     pointer-events: none;
-    padding-left: 20rem;
+    padding-right: 20rem;
 }
 
 .igra {
@@ -68,6 +70,7 @@ h1{
     display: flex;
     align-items: center;
     gap: 10px;
+    translate: -220px 0px;
 }
 .s_novim_godom .bigC{
     font-size: 130px;
@@ -80,7 +83,7 @@ h1{
     line-height: 0.85;
 }
 .words{
-    padding-right:30rem ;
+    margin-right: 5rem;
 }
 
 .elka{
@@ -97,6 +100,19 @@ footer{
     display: grid;
     grid-template-columns: auto;
     padding: 1rem 1rem 1rem 1rem;
+    translate: -700px 290px;
+}
+
+.girlyanda{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250px; /* Настройте высоту провисания под вашу картинку */
+    object-fit: cover; /* Заполняет всю ширину рамки без пустых мест по бокам */
+    border-radius: 32px 32px 0 0; /* Скругляет верхние углы прямо по форме рамки */
+    pointer-events: none;
+    z-index: 3;
 }
 
 .PATRIK{
