@@ -1,123 +1,167 @@
 @import url('https://googleapis.com');
-*{
+
+* {
+    box-sizing: border-box;
     text-decoration: none;
-    font-family:'Marck Script', cursive ;
+    font-family: 'Marck Script', cursive;
 }
 
-.main{
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 92%;
-    max-width: 1150px;
-    padding: 30px 50px;
-    margin: auto;
-    border-radius: 32px;
-    background: rgba(52, 52, 53, 0.45);
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    z-index: 2;
-    margin-top: 5rem;
-}
-
-
-body{
-    background: linear-gradient(to bottom, #f6d365 0%, #d9534f 30%, #4b3869 65%, #1a1a2e 100%);
+html, body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
     min-height: 100vh;
+    background: linear-gradient(to bottom, #f6d365 0%, #d9534f 30%, #4b3869 65%, #1a1a2e 100%);
     background-size: 100% 100%;
     background-attachment: fixed;
     background-repeat: no-repeat;
 }
 
-.shard{
-    border-radius: 100%;
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 94%;
+    max-width: 425px;
+    padding: 20px 14px;
+    margin: 1.2rem auto;
+    border-radius: 24px;
+    background: rgba(52, 52, 53, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 2;
 }
 
-
-h1{
-    padding-right: 30rem;
+.girlyanda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 22px 22px 0 0;
+    pointer-events: none;
+    z-index: 3;
 }
 
+h1 {
+    margin: 3.5rem 0 1rem 0;
+    padding: 0;
+    width: 100%;
+    text-align: center;
+}
 
-.all_elka{
-    position: fixed;
+.s_novim_godom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    translate: 0 0;
+}
+
+.s_novim_godom .bigC {
+    font-size: 68px;
+    line-height: 0.7;
+}
+
+.s_novim_godom .words {
+    display: flex;
+    flex-direction: column;
+    font-size: 28px;
+    line-height: 0.85;
+    margin-right: 0;
+    text-align: left;
+}
+
+.all_elka {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-right: 0;
+    margin: 10px 0;
+    pointer-events: none;
+}
+
+.elka {
     display: flex;
     justify-content: center;
     align-items: center;
-    pointer-events: none;
-    padding-right: 20rem;
+    padding-top: 0;
+    width: 100%;
+}
+
+.elka img:first-child {
+    max-width: 240px;
+    height: auto;
+}
+
+.shard {
+    border-radius: 100%;
+}
+
+img:nth-child(2){translate:100px -400px;}
+img:nth-child(3){translate:90px -350px ;}
+img:nth-child(4){translate:-50px -300px ;}
+img:nth-child(5){translate:0px -150px ;}
+img:nth-child(6){translate:10px -200px ;}
+img:nth-child(7){
+    translate: -130px -520px;
+    max-width: 38px;
+    height: auto;
+    margin: 4px;
 }
 
 .igra {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    margin-left: 45rem;
-  }
-  
-  .igra .game-wrap {
+    width: 100%;
+    padding: 15px 0;
+    margin-left: 0;
+}
+
+.igra .game-wrap {
     width: fit-content;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 4px #c0392b, 0 0 0 8px #f1c40f;
-    border-radius: 16px;
+    max-width: calc(100% - 14px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 0 3px #c0392b, 0 0 0 6px #f1c40f;
+    border-radius: 14px;
     overflow: hidden;
-  }
-
-.s_novim_godom{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    translate: -220px 0px;
-}
-.s_novim_godom .bigC{
-    font-size: 130px;
-    line-height: 0.7;
-}
-.s_novim_godom .words{
-    display: flex;
-    flex-direction: column;
-    font-size: 56px;
-    line-height: 0.85;
-}
-.words{
-    margin-right: 5rem;
 }
 
-.elka{
-    padding-top: 2rem;
-    display: flex;
-    justify-content: start;
-    align-items: center;
+.igra .game-wrap canvas,
+.igra .game-wrap img,
+.igra .game-wrap iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
-footer{
+.PATRIK {
+    margin: 1.5rem 0 0 0;
+    text-align: center;
+    font-size: 18px;
+}
+
+footer {
     color: gray;
     display: flex;
     justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    translate: 0 0;
+    font-size: 14px;
     display: grid;
     grid-template-columns: auto;
-    padding: 1rem 1rem 1rem 1rem;
-    translate: -700px 290px;
-}
-
-.girlyanda{
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 250px; /* Настройте высоту провисания под вашу картинку */
-    object-fit: cover; /* Заполняет всю ширину рамки без пустых мест по бокам */
-    border-radius: 32px 32px 0 0; /* Скругляет верхние углы прямо по форме рамки */
-    pointer-events: none;
-    z-index: 3;
-}
-
-.PATRIK{
-    margin-left: 7.3rem;
-    margin-top: 5rem;
 }
 
 @keyframes fall {
@@ -133,23 +177,128 @@ footer{
     position: fixed;
     top: -10px;
     color: white;
-    font-size: 1.5em;
+    font-size: 1.2em;
     animation: fall linear infinite;
     z-index: 1;
     pointer-events: none;
 }
- 
 
-a:hover{
+a:hover {
     transition: 0.3s ease;
     color: aquamarine;
-    box-shadow: 0 0 10px rgb(25, 147, 218),  0 0 30px #00bfff;
+    box-shadow: 0 0 10px rgb(25, 147, 218), 0 0 30px #00bfff;
 }
 
+@media (min-width: 1024px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0;
+    }
 
-img:nth-child(2) {translate: -200px -80px ;}
-img:nth-child(3) {translate: -200px  20px ;}
-img:nth-child(4) {translate: -280px -180px ;}
-img:nth-child(5) {translate: -360px  80px ;}
-img:nth-child(6) {translate: -320px 150px ;}
-img:nth-child(7) {translate: -430px -240px ;}
+    .main {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        width: 92%;
+        max-width: 1150px;
+        min-height: 680px;
+        padding: 130px 50px 40px 50px; 
+        margin: 0 auto;
+        border-radius: 32px;
+    }
+
+    .girlyanda {
+        height: 150px;
+        border-radius: 32px 32px 0 0;
+    }
+
+    h1 {
+        width: 50%;
+        margin: 0 0 1rem 0;
+        padding: 0;
+        text-align: left;
+        z-index: 2;
+    }
+
+    .s_novim_godom {
+        justify-content: flex-start;
+        gap: 12px;
+        translate: 0 0;
+    }
+
+    .s_novim_godom .bigC {
+        font-size: 110px;
+    }
+
+    .s_novim_godom .words {
+        font-size: 46px;
+        margin-right: 0;
+    }
+
+    .all_elka {
+        position: relative;
+        width: 50%;
+        margin: 0;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .elka {
+        padding-top: 0;
+        justify-content: center;
+    }
+
+    .elka img:first-child {
+        max-width: 340px;
+    }
+
+    .all_elka img:nth-child(2) { translate: 90px -320px; }
+    .all_elka img:nth-child(3) { translate: 80px -240px; }
+    .all_elka img:nth-child(4) { translate: -60px -270px; }
+    .all_elka img:nth-child(5) { translate: -10px -130px; }
+    .all_elka img:nth-child(6) { translate: 30px -170px; }
+    .all_elka img:nth-child(7) {
+        translate: -120px -420px;
+        max-width: 48px;
+        margin: 0;
+    }
+
+    .igra {
+        width: 48%;
+        padding: 0;
+        margin: 0;
+        justify-content: flex-end;
+    }
+
+    .igra .game-wrap {
+        max-width: 100%;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 4px #c0392b, 0 0 0 8px #f1c40f;
+        border-radius: 16px;
+    }
+
+    .PATRIK {
+        width: 100%;
+        margin: 2rem 0 0 0;
+        text-align: right;
+        font-size: 20px;
+    }
+
+    footer {
+        width: 100%;
+        margin-top: 1.5rem;
+        padding: 0.5rem;
+        translate: 0 0;
+        font-size: 16px;
+    }
+
+    .snowflake {
+        font-size: 1.5em;
+    }
+}
+
